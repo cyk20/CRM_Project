@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="CRM.API/CRM.API.csproj" Id="acaf983d-d8ee-478b-b5fb-2335406170a9" />
+  <Project Path="CRM.Business/CRM.Business.csproj" Id="cbf7a45d-143b-4317-8d24-dd1dd6c2a400" />
+  <Project Path="CRM.Common/CRM.Common.csproj" Id="fb5575f5-6003-4c41-84eb-e1683d4c2b04" />
+  <Project Path="CRM.DataAccess/CRM.DataAccess.csproj" Id="d9495cc5-40c4-435f-a328-95aefc4df884" />
+  <Project Path="CRM.DTO/CRM.DTO.csproj" Id="052e5e9b-9d37-4c4f-83f5-ddb177de6c54" />
+  <Project Path="CRM.Entities/CRM.Entities.csproj" Id="0aa70bca-e269-4940-b892-8f7262b1f949" />
+  <Project Path="CRM.Web/CRM.Web.csproj" Id="e3a98af8-4909-4d9e-877d-60ecb8c7ec8a" />
+</Solution>
