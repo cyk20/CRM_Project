@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\CRM.DataAccess\CRM.DataAccess.csproj" />
     <ProjectReference Include="..\CRM.DTO\CRM.DTO.csproj" />
     <ProjectReference Include="..\CRM.Entities\CRM.Entities.csproj" />

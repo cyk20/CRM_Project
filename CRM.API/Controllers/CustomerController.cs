@@ -36,14 +36,14 @@ namespace CRM.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<CustomerReadDto>> Create([FromBody] CustomerCreateDto dto)
+        public async Task<ActionResult<CustomerReadDto>> Create(CustomerCreateDto dto)
         {
             var created = await _customerService.CreateAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, [FromBody] CustomerUpdateDto dto)
+        public async Task<IActionResult> Update(int id, CustomerUpdateDto dto)
         {
             if (id != dto.Id)
             {
