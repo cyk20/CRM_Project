@@ -1,0 +1,31 @@
+﻿@model List<CRM.DTO.Opportunity.OpportunityReadDto>
+@{
+    ViewData["Title"] = "Firsatlar";
+}
+
+<div class="crm-card">
+    <div class="p-3">
+        <span class="fw-medium">Firsat listesi</span>
+    </div>
+    <table class="table crm-table mb-0">
+        <thead>
+            <tr>
+                <th>Baslik</th>
+                <th>Tahmini tutar</th>
+                <th>Durum</th>
+                <th>Beklenen kapanis</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var opportunity in Model)
+            {
+                <tr>
+                    <td>@opportunity.OpportunityTitle</td>
+                    <td class="text-muted">@(opportunity.EstimatedAmount?.ToString("N0") ?? "-") TL</td>
+                    <td><span class="badge-soft-info">@opportunity.Status</span></td>
+                    <td class="text-muted">@(opportunity.ExpectedCloseDate?.ToString("dd.MM.yyyy") ?? "-")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

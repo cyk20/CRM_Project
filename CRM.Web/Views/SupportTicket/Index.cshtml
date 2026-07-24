@@ -1,0 +1,91 @@
+﻿@model List<CRM.DTO.SupportTicket.SupportTicketReadDto>
+@{
+    ViewData["Title"] = "Destek talepleri";
+}
+
+<div class="crm-card">
+    <div class="d-flex justify-content-between align-items-center p-3">
+        <span class="fw-medium">Destek talebi listesi</span>
+        <button type="button" class="btn-crm-primary" data-bs-toggle="modal" data-bs-target="#createTicketModal">
+            <i class="ti ti-plus"></i> Yeni talep
+        </button>
+    </div>
+    <table class="table crm-table mb-0">
+        <thead>
+            <tr>
+                <th>Konu</th>
+                <th>Oncelik</th>
+                <th>Durum</th>
+                <th>Tarih</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ticket in Model)
+            {
+                <tr>
+                    <td>@ticket.Subject</td>
+                    <td>
+                        @{
+                            var priorityClass = ticket.Priority.ToString() switch
+                            {
+                                "Critical" => "badge-soft-danger",
+                                "High" => "badge-soft-warning",
+                                _ => "badge-soft-info"
+                            };
+                        }
+                        <span class="@priorityClass">@ticket.Priority</span>
+                    </td>
+                    <td><span class="badge-soft-info">@ticket.Status</span></td>
+                    <td class="text-muted">@ticket.CreatedDate.ToString("dd.MM.yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="createTicketModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="Create" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">Yeni destek talebi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Musteri</label>
+                        <select name="CustomerId" asp-items="ViewBag.Customers" class="form-select" required>
+                            <option value="">Seciniz</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Konu</label>
+                        <input name="Subject" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Aciklama</label>
+                        <textarea name="Description" class="form-control" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Oncelik</label>
+                        <select name="Priority" asp-items="ViewBag.Priorities" class="form-select"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Durum</label>
+                        <select name="Status" asp-items="ViewBag.Statuses" class="form-select"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Atanan kullanici</label>
+                        <select name="AssignedUserId" asp-items="ViewBag.Users" class="form-select">
+                            <option value="">Secilmedi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Vazgec</button>
+                    <button type="submit" class="btn-crm-primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

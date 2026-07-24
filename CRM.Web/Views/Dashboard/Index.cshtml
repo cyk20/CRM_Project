@@ -1,0 +1,87 @@
+﻿@using CRM.Entities.Enums
+@model CRM.Web.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Genel bakis";
+}
+
+<div class="row g-3 mb-3">
+    <div class="col-6 col-md-3">
+        <div class="crm-kpi">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="kpi-label mb-0">Musteriler</span>
+                <div class="kpi-icon" style="background:#EEF0FF;"><i class="ti ti-users" style="color:#5B6CFF;"></i></div>
+            </div>
+            <p class="kpi-value">@Model.CustomerCount</p>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="crm-kpi">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="kpi-label mb-0">Acik firsatlar</span>
+                <div class="kpi-icon" style="background:#FFF1E0;"><i class="ti ti-target-arrow" style="color:#E29A3D;"></i></div>
+            </div>
+            <p class="kpi-value">@Model.OpenOpportunityCount</p>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="crm-kpi">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="kpi-label mb-0">Bekleyen teklif</span>
+                <div class="kpi-icon" style="background:#FDECEF;"><i class="ti ti-file-text" style="color:#D45A78;"></i></div>
+            </div>
+            <p class="kpi-value">@Model.PendingQuoteCount</p>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="crm-kpi">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="kpi-label mb-0">Bu ay satis</span>
+                <div class="kpi-icon" style="background:#E4F6EC;"><i class="ti ti-receipt" style="color:#3BB273;"></i></div>
+            </div>
+            <p class="kpi-value">@Model.ThisMonthSalesTotal.ToString("N0") TL</p>
+        </div>
+    </div>
+</div>
+
+<div class="crm-card">
+    <div class="d-flex justify-content-between align-items-center p-3">
+        <span class="fw-medium">Son musteriler</span>
+        <a href="/Customer" class="btn-crm-primary text-decoration-none"><i class="ti ti-plus"></i> Musteri Sayfasina Git </a>
+    </div>
+    <table class="table crm-table mb-0">
+        <thead>
+            <tr>
+                <th>Ad soyad</th>
+                <th>Telefon</th>
+                <th>Durum</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var customer in Model.RecentCustomers)
+            {
+                <tr>
+                    <td>
+                        <span class="crm-avatar-sm">@customer.FirstName.Substring(0,1)@customer.LastName.Substring(0,1)</span>
+                        @customer.FirstName @customer.LastName
+                    </td>
+                    <td class="text-muted">@customer.PhoneNumber</td>
+                    <td>
+                        @{
+                            var badgeClass = customer.Status switch
+                            {
+                                CustomerStatus.Active => "badge-soft-success",
+                                CustomerStatus.Potential => "badge-soft-warning",
+                                _ => "badge-soft-danger"
+                            };
+                        }
+                        <span class="@badgeClass">@customer.Status</span>
+                    </td>
+                    <td class="text-end">
+                        <a href="/Customer" class="text-muted"><i class="ti ti-chevron-right"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

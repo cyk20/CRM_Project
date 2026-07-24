@@ -1,0 +1,198 @@
+﻿@model List<CRM.DTO.Customer.CustomerReadDto>
+@using CRM.Entities.Enums
+@{
+    ViewData["Title"] = "Musteriler";
+}
+
+<div class="crm-card">
+    <div class="d-flex justify-content-between align-items-center p-3">
+        <span class="fw-medium">Musteri listesi</span>
+       <button type="button" class="btn-crm-primary" data-bs-toggle="modal" data-bs-target="#createModal">
+    <i class="ti ti-plus"></i> Yeni musteri
+</button>
+    </div>
+    <table class="table crm-table mb-0">
+        <thead>
+            <tr>
+                <th>Ad soyad</th>
+                <th>Telefon</th>
+                <th>E-posta</th>
+                <th>Durum</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var customer in Model)
+            {
+                <tr>
+                    <td>
+                        <span class="crm-avatar-sm">@customer.FirstName.Substring(0,1)@customer.LastName.Substring(0,1)</span>
+                        @customer.FirstName @customer.LastName
+                    </td>
+                    <td class="text-muted">@customer.PhoneNumber</td>
+                    <td class="text-muted">@customer.Email</td>
+                    <td>
+                        @{
+                            var badgeClass = customer.Status switch
+                            {
+                                CustomerStatus.Active => "badge-soft-success",
+                                CustomerStatus.Potential => "badge-soft-warning",
+                                _ => "badge-soft-danger"
+                            };
+                        }
+                        <span class="@badgeClass">@customer.Status</span>
+                    </td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-light edit-btn"
+                                data-bs-toggle="modal" data-bs-target="#editModal"
+                                data-id="@customer.Id"
+                                data-firstname="@customer.FirstName"
+                                data-lastname="@customer.LastName"
+                                data-phone="@customer.PhoneNumber"
+                                data-email="@customer.Email"
+                                data-source="@customer.Source"
+                                data-companyid="@customer.CompanyId"
+                                data-userid="@customer.AssignedUserId"
+                                data-status="@((int)customer.Status)">
+                            <i class="ti ti-edit"></i>
+                        </button>
+                        <form asp-action="Delete" asp-route-id="@customer.Id" method="post" class="d-inline" onsubmit="return confirm('Silinsin mi?');">
+                            <button type="submit" class="btn btn-sm btn-light text-danger"><i class="ti ti-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="createModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="Create" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">Yeni musteri</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Ad</label>
+                        <input name="FirstName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Soyad</label>
+                        <input name="LastName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Telefon</label>
+                        <input name="PhoneNumber" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">E-posta</label>
+                        <input name="Email" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Firma</label>
+                        <select name="CompanyId" asp-items="ViewBag.Companies" class="form-select">
+                            <option value="">Secilmedi</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Sorumlu kullanici</label>
+                        <select name="AssignedUserId" asp-items="ViewBag.Users" class="form-select">
+                            <option value="">Secilmedi</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Kaynak</label>
+                        <input name="Source" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Durum</label>
+                        <select name="Status" asp-items="ViewBag.Statuses" class="form-select"></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Vazgec</button>
+                    <button type="submit" class="btn-crm-primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="editForm" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">Musteri duzenle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="Id" id="edit-Id" />
+                    <div class="mb-3">
+                        <label class="form-label">Ad</label>
+                        <input name="FirstName" id="edit-FirstName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Soyad</label>
+                        <input name="LastName" id="edit-LastName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Telefon</label>
+                        <input name="PhoneNumber" id="edit-PhoneNumber" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">E-posta</label>
+                        <input name="Email" id="edit-Email" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Firma</label>
+                        <select name="CompanyId" id="edit-CompanyId" asp-items="ViewBag.Companies" class="form-select">
+                            <option value="">Secilmedi</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Sorumlu kullanici</label>
+                        <select name="AssignedUserId" id="edit-AssignedUserId" asp-items="ViewBag.Users" class="form-select">
+                            <option value="">Secilmedi</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Kaynak</label>
+                        <input name="Source" id="edit-Source" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Durum</label>
+                        <select name="Status" id="edit-Status" asp-items="ViewBag.Statuses" class="form-select"></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Vazgec</button>
+                    <button type="submit" class="btn-crm-primary">Guncelle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.edit-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var id = btn.dataset.id;
+                document.getElementById('editForm').action = '/Customer/Edit/' + id;
+                document.getElementById('edit-Id').value = id;
+                document.getElementById('edit-FirstName').value = btn.dataset.firstname;
+                document.getElementById('edit-LastName').value = btn.dataset.lastname;
+                document.getElementById('edit-PhoneNumber').value = btn.dataset.phone;
+                document.getElementById('edit-Email').value = btn.dataset.email;
+                document.getElementById('edit-Source').value = btn.dataset.source;
+                document.getElementById('edit-CompanyId').value = btn.dataset.companyid;
+                document.getElementById('edit-AssignedUserId').value = btn.dataset.userid;
+                document.getElementById('edit-Status').value = btn.dataset.status;
+            });
+        });
+    </script>
+}

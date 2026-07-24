@@ -1,0 +1,42 @@
+﻿@model List<CRM.DTO.Company.CompanyReadDto>
+@{
+    ViewData["Title"] = "Firmalar";
+}
+
+<div class="crm-card">
+    <div class="p-3">
+        <span class="fw-medium">Firma listesi</span>
+    </div>
+    <table class="table crm-table mb-0">
+        <thead>
+            <tr>
+                <th>Firma adi</th>
+                <th>Telefon</th>
+                <th>E-posta</th>
+                <th>Sehir</th>
+                <th>Durum</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var company in Model)
+            {
+                <tr>
+                    <td>@company.CompanyName</td>
+                    <td class="text-muted">@company.PhoneNumber</td>
+                    <td class="text-muted">@company.Email</td>
+                    <td class="text-muted">@company.City</td>
+                    <td>
+                        @if (company.IsActive)
+                        {
+                            <span class="badge-soft-success">Aktif</span>
+                        }
+                        else
+                        {
+                            <span class="badge-soft-danger">Pasif</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
