@@ -1,0 +1,29 @@
+﻿@model List<CRM.DTO.Sale.SaleReadDto>
+@{
+    ViewData["Title"] = "Satislar";
+}
+
+<div class="crm-card">
+    <div class="p-3">
+        <span class="fw-medium">Satis listesi</span>
+    </div>
+    <table class="table crm-table mb-0">
+        <thead>
+            <tr>
+                <th>Tarih</th>
+                <th>Toplam tutar</th>
+                <th>Odeme durumu</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var sale in Model)
+            {
+                <tr>
+                    <td>@sale.SaleDate.ToString("dd.MM.yyyy")</td>
+                    <td class="text-muted">@sale.TotalAmount.ToString("N2") TL</td>
+                    <td><span class="badge-soft-info">@sale.Status</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

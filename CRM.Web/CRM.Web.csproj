@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\CRM.Business\CRM.Business.csproj" />
     <ProjectReference Include="..\CRM.DTO\CRM.DTO.csproj" />
+    <ProjectReference Include="..\CRM.Entities\CRM.Entities.csproj" />
   </ItemGroup>
 
 </Project>
